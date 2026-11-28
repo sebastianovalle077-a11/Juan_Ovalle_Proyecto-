@@ -1,0 +1,52 @@
+
+body {
+  font-family: Arial;
+}
+
+.contenedor {
+  width: 90%;
+  margin: auto;
+}
+
+header {
+  background: black;
+  color: white;
+  text-align: center;
+  padding: 10px;
+}
+
+section {
+  margin-top: 15px;
+  padding: 10px;
+  border: 1px solid gray;
+}
+
+input, select {
+  padding: 5px;
+  margin: 5px;
+}
+
+button {
+  background: black;
+  color: white;
+  padding: 7px;
+  border: none;
+}
+
+.tarjeta, .prestamo {
+  border: 1px solid gray;
+  padding: 10px;
+  margin: 5px;
+}
+
+.error {
+  color: red;
+}
+
+.pendiente {
+  color: orange;
+}
+
+.devuelto {
+  color: green;
+}

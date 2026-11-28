@@ -1,0 +1,92 @@
+
+<div class="contenedor">
+
+  <header>
+    <h1> Préstamos Deportivos</h1>
+    
+  </header>
+
+  <section class="formulario">
+    <h2>Registrar préstamo</h2>
+
+    <label>Nombre del aprendiz</label>
+    <input
+      type="text"
+      [(ngModel)]="nombreAprendiz"
+      placeholder="Ingrese el nombre">
+
+    <label>Seleccionar implemento</label>
+    <select [(ngModel)]="implementoSeleccionado">
+      <option value="">Seleccione un implemento</option>
+      @for (item of implementos; track item.nombre) {
+        <option [value]="item.nombre">
+          {{ item.nombre }}
+        </option>
+      }
+    </select>
+
+    <label>Cantidad solicitada</label>
+    <input
+      type="number"
+      [(ngModel)]="cantidadSolicitada"
+      min="1"
+      max="2"
+      step="1">
+
+    <button (click)="registrarPrestamo()">
+      Registrar préstamo
+    </button>
+
+    @if (mensajeError) {
+      <p class="error">{{ mensajeError }}</p>
+    }
+  </section>
+
+  <section class="catalogo">
+    <h2>Catálogo deportivo</h2>
+
+    <div class="tarjetas">
+      @for (item of implementos; track item.nombre) {
+        <div class="tarjeta">
+          <h3>{{ item.nombre }}</h3>
+          <p>{{ item.categoria }}</p>
+          <strong>Disponibles: {{ item.disponibles }}</strong>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="listado">
+    <h2>Préstamos registrados</h2>
+
+    @if (prestamos.length === 0) {
+      <p>No hay préstamos registrados</p>
+    }
+
+    @for (prestamo of prestamos; track prestamo.id) {
+      <div class="prestamo">
+        <h3>{{ prestamo.nombre }}</h3>
+        <p>Implemento: {{ prestamo.implemento }}</p>
+        <p>Cantidad: {{ prestamo.cantidad }}</p>
+
+        @if (prestamo.estado === 'Prestado') {
+          <p class="pendiente">Pendiente de devolución</p>
+          <button (click)="registrarDevolucion(prestamo)">
+            Registrar devolución
+          </button>
+        } @else {
+          <p class="devuelto">Devuelto</p>
+        }
+      </div>
+    }
+  </section>
+
+  <section class="resumen">
+    <h2>Resumen de préstamos</h2>
+
+    <p>Total de préstamos: {{ totalPrestamos }}</p>
+    <p>Pendientes de devolución: {{ pendientes }}</p>
+    <p>Préstamos devueltos: {{ devueltos }}</p>
+  </section>
+
+</div>
